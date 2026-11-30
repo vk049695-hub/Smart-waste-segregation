@@ -9,6 +9,7 @@ Run:  .venv/Scripts/python.exe -m uvicorn backend.app:app --host 127.0.0.1 --por
 from __future__ import annotations
 
 import json
+import os
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -30,7 +31,8 @@ MODELS_DIR = ROOT / "models"
 WEB_MODEL_DIR = MODELS_DIR / "web_model"
 TFLITE_PATH = MODELS_DIR / "esp32_model" / "waste_model_int8.tflite"
 FEEDBACK_DIR = DATA_DIR / "feedback"
-FEEDBACK_PATH = FEEDBACK_DIR / "feedback.jsonl"
+IS_VERCEL = bool(os.getenv("VERCEL"))
+FEEDBACK_PATH = Path("/tmp/ecosort_feedback.jsonl") if IS_VERCEL else FEEDBACK_DIR / "feedback.jsonl"
 
 CLASSES = ["metal", "organic", "paper", "plastic"]
 DISPLAY_NAMES = {"metal": "Metal", "organic": "Organic", "paper": "Paper", "plastic": "Plastic"}
@@ -113,7 +115,7 @@ def get_metrics():
 
 @app.post("/api/feedback")
 def store_feedback(payload: Feedback):
-    FEEDBACK_DIR.mkdir(parents=True, exist_ok=True)
+    FEEDBACK_PATH.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "id": uuid.uuid4().hex,
         "received_at": datetime.now(timezone.utc).isoformat(),
@@ -128,7 +130,7 @@ def store_feedback(payload: Feedback):
 @app.get("/api/feedback/stats")
 def feedback_stats():
     if not FEEDBACK_PATH.exists():
-        return {"total": 0, "correct": 0, "incorrect": 0, "by_predicted_label": {}, "path": "data/feedback/feedback.jsonl"}
+        return {"total": 0, "correct": 0, "incorrect": 0, "by_predicted_label": {}, "path": str(FEEDBACK_PATH)}
     total = correct = 0
     by_label: dict[str, int] = {}
     with feedback_lock:
@@ -148,7 +150,7 @@ def feedback_stats():
         "incorrect": total - correct,
         "feedback_accuracy": (correct / total) if total else None,
         "by_predicted_label": by_label,
-        "path": "data/feedback/feedback.jsonl",
+        "path": str(FEEDBACK_PATH),
     }
 
 
@@ -158,9 +160,14 @@ def get_interpreter():
         return _interpreter
     if not TFLITE_PATH.exists():
         raise HTTPException(status_code=503, detail="INT8 TFLite model not found. Run training/export_models.py first.")
-    import tensorflow as tf
+    try:
+        from ai_edge_litert.interpreter import Interpreter
+    except ImportError:
+        import tensorflow as tf
 
-    interpreter = tf.lite.Interpreter(model_path=str(TFLITE_PATH))
+        Interpreter = tf.lite.Interpreter
+
+    interpreter = Interpreter(model_path=str(TFLITE_PATH))
     interpreter.allocate_tensors()
     _interpreter = interpreter
     return interpreter
@@ -228,8 +235,9 @@ async def predict(image: UploadFile = File(...)):
     }
 
 
-RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-FEEDBACK_DIR.mkdir(parents=True, exist_ok=True)
+if not IS_VERCEL:
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    FEEDBACK_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/results", StaticFiles(directory=RESULTS_DIR), name="results")
 if WEB_MODEL_DIR.exists():
     app.mount("/model", StaticFiles(directory=WEB_MODEL_DIR), name="model")

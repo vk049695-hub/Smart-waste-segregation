@@ -155,6 +155,10 @@ See `models/esp32_model/README.md` and `results/tflite_evaluation.json` for the 
 
 ```text
 Smart waste segregation/
+├── app.py                          # Vercel ASGI entrypoint
+├── requirements.txt                # Vercel runtime-only dependencies
+├── vercel.json                     # Vercel bundle exclusions
+├── .python-version                 # Vercel Python 3.12
 ├── Dataset/                         # Original datasets, left untouched
 ├── data/
 │   ├── manifests/                   # all_images, train, val, test CSV files
@@ -282,6 +286,22 @@ curl -X POST http://127.0.0.1:8000/api/predict ^
 - Home and Live Detection pages rendered successfully; the camera-permission-denied message was verified.
 - Physical webcam capture was not verified because camera permission was unavailable in the test browser. A synthetic canvas-stream test stalled the Qoder browser tab and is not counted as a passing camera test.
 - ESP32 hardware execution, flash usage and PSRAM arena usage remain to be verified on the physical board.
+- The Vercel entrypoint, configuration and local routes were validated; the live Vercel deployment was not redeployed from this environment.
+
+## Deploy to Vercel
+
+The repository root contains `app.py`, which exposes the existing FastAPI application to Vercel. The root `requirements.txt` installs only runtime dependencies; `backend/requirements.txt` remains the full local training environment. `.python-version` selects Python 3.12, and `vercel.json` excludes the original dataset, virtual environment, training scripts, manifests and large Keras checkpoints from the function bundle.
+
+In the Vercel project settings:
+
+- **Root Directory:** leave blank when this repository is the project root.
+- **Framework Preset:** FastAPI; Vercel detects it from `requirements.txt` and `app.py`.
+- **Build Command / Output Directory:** leave the defaults blank.
+- **Install Command:** leave the default so Vercel uses the root `requirements.txt`.
+
+Push these deployment files to the connected GitHub repository and redeploy. The function bundle includes the frontend, TF.js model, JSON metadata, result images and INT8 TFLite model. Browser inference still uses TF.js; `/api/predict` uses the lightweight `ai-edge-litert` package on Vercel.
+
+**Vercel storage limit:** serverless filesystems are ephemeral. On Vercel, feedback is written to `/tmp/ecosort_feedback.jsonl` and can disappear between invocations. Local runs continue to use `data/feedback/feedback.jsonl`. Use Vercel Blob or a database if durable hosted feedback storage is required.
 
 ## Important limitations
 

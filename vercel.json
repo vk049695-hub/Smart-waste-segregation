@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "excludeFiles": [
+        ".git/**",
+        ".venv/**",
+        "Dataset/**",
+        "training/**",
+        "data/manifests/**",
+        "data/feedback/**",
+        "models/best_model.keras",
+        "models/final_model.keras",
+        "models/saved_model/**",
+        "models/esp32_model/waste_model_int8.h",
+        "models/esp32_model/README.md",
+        "**/__pycache__/**",
+        "results/server_run.log"
+      ]
+    }
+  }
+}

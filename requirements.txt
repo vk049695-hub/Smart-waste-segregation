@@ -1,0 +1,5 @@
+fastapi==0.165.0
+numpy==2.0.2
+pillow==13.0.0
+python-multipart==0.0.34
+ai-edge-litert==2.4.1
