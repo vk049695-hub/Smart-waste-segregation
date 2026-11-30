@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-11-29T15:01:32.763996+00:00",
+  "tensorflow": "2.18.1",
+  "web_model": {
+    "path": "models/web_model",
+    "load_type": "tfjs_graph_model",
+    "size_bytes": 2889664,
+    "input": {
+      "shape": [
+        1,
+        160,
+        160,
+        3
+      ],
+      "dtype": "float32",
+      "value_range": [
+        0,
+        255
+      ]
+    },
+    "output": {
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "class_order": [
+        "metal",
+        "organic",
+        "paper",
+        "plastic"
+      ]
+    },
+    "preprocessing": "Center-crop to square, resize 160x160, raw RGB 0-255; rescaling is inside the graph."
+  },
+  "esp32_model": {
+    "path": "models/esp32_model/waste_model_int8.tflite",
+    "header": "models/esp32_model/waste_model_int8.h",
+    "size_bytes": 972624,
+    "sha256": "35a75e29545ad82688766a76840aa7d828a0f73d853ec8e7034e0519498aeca3",
+    "quantization": "full integer INT8 (weights, activations, input, output)",
+    "input": {
+      "shape": [
+        1,
+        160,
+        160,
+        3
+      ],
+      "dtype": "int8",
+      "scale": 1.0,
+      "zero_point": -128
+    },
+    "output": {
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "int8",
+      "scale": 0.00390625,
+      "zero_point": -128,
+      "class_order": [
+        "metal",
+        "organic",
+        "paper",
+        "plastic"
+      ]
+    },
+    "test_accuracy": 0.8914027149321267,
+    "prediction_agreement_with_float": 0.9660633484162896,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "DEPTHWISE_CONV_2D",
+      "FULLY_CONNECTED",
+      "MEAN",
+      "MUL",
+      "SOFTMAX"
+    ],
+    "ops_outside_known_tflm_set": [],
+    "target_board": "Freenove ESP32-S3 WROOM CAM (ESP32-S3-WROOM-1 N8R8, 8 MB flash, 8 MB PSRAM)",
+    "target_board_flash_mb": 8,
+    "target_board_psram_mb": 8,
+    "verification_scope": "Model conversion and PC-side INT8 evaluation complete. Deployment on the board was not executed in this project; flash/PSRAM fit must be confirmed on hardware."
+  }
+}

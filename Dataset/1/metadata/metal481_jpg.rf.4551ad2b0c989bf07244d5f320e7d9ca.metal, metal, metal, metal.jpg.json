@@ -1,0 +1,91 @@
+{
+  "id": 1852862645,
+  "filename": "metal481_jpg.rf.4551ad2b0c989bf07244d5f320e7d9ca",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:17:07.000Z",
+  "lastModified": "2025-05-01T08:17:07.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/metal481_jpg.rf.4551ad2b0c989bf07244d5f320e7d9ca.jpg.5q23c05j.ingestion-6b5f5f54b8-lq86l.json",
+  "label": "metal, metal, metal, metal",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:17:07.334Z",
+  "boundingBoxes": [
+    {
+      "label": "metal",
+      "x": 348,
+      "y": 203,
+      "width": 257.5,
+      "height": 391
+    },
+    {
+      "label": "metal",
+      "x": 31,
+      "y": 100,
+      "width": 278.5,
+      "height": 472.5
+    },
+    {
+      "label": "metal",
+      "x": 386,
+      "y": 202,
+      "width": 219,
+      "height": 130.5
+    },
+    {
+      "label": "metal",
+      "x": 35,
+      "y": 100,
+      "width": 240,
+      "height": 144.5
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "83ecfde493aaa8c083c4eefe9a08f58256f76f1e9879bc2be678d936f300c720",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

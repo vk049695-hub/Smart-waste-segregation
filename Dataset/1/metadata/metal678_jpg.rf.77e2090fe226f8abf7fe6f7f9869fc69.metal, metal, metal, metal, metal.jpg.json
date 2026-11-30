@@ -1,0 +1,98 @@
+{
+  "id": 1852862663,
+  "filename": "metal678_jpg.rf.77e2090fe226f8abf7fe6f7f9869fc69",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:17:12.000Z",
+  "lastModified": "2025-05-01T08:17:12.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/metal678_jpg.rf.77e2090fe226f8abf7fe6f7f9869fc69.jpg.5q23c5b6.ingestion-6b5f5f54b8-cvkcx.json",
+  "label": "metal, metal, metal, metal, metal",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:17:12.619Z",
+  "boundingBoxes": [
+    {
+      "label": "metal",
+      "x": 53,
+      "y": 176,
+      "width": 190,
+      "height": 315
+    },
+    {
+      "label": "metal",
+      "x": 383,
+      "y": 102,
+      "width": 159,
+      "height": 369
+    },
+    {
+      "label": "metal",
+      "x": 258,
+      "y": 234,
+      "width": 149,
+      "height": 271
+    },
+    {
+      "label": "metal",
+      "x": 195,
+      "y": 47,
+      "width": 211.5,
+      "height": 389.5
+    },
+    {
+      "label": "metal",
+      "x": 53,
+      "y": 48,
+      "width": 491,
+      "height": 454
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "932693517fb509259643cad21d55b03da5b602a76679caad70688731fffe9441",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

@@ -1,0 +1,91 @@
+{
+  "id": 1852862328,
+  "filename": "biological658_jpg.rf.7e277361793928bf229503c4970fcc6d",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:16:22.000Z",
+  "lastModified": "2025-05-01T08:16:22.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/biological658_jpg.rf.7e277361793928bf229503c4970fcc6d.jpg.5q23akoc.ingestion-6b5f5f54b8-cvkcx.json",
+  "label": "organic, organic, organic, organic",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:16:22.880Z",
+  "boundingBoxes": [
+    {
+      "label": "organic",
+      "x": 24,
+      "y": 133,
+      "width": 295,
+      "height": 367.5
+    },
+    {
+      "label": "organic",
+      "x": 22,
+      "y": 0,
+      "width": 578,
+      "height": 521
+    },
+    {
+      "label": "organic",
+      "x": 321,
+      "y": 0,
+      "width": 276,
+      "height": 391
+    },
+    {
+      "label": "organic",
+      "x": 293,
+      "y": 344,
+      "width": 128.5,
+      "height": 177
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "026f59a913f8ebc2e459a564d972697450f34e475a16e945c26082eef46ce913",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

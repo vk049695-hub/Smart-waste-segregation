@@ -1,0 +1,70 @@
+{
+  "id": 1852858577,
+  "filename": "biological868_jpg.rf.579b1ff5be51d1056445463df755d175",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:08:19.000Z",
+  "lastModified": "2025-05-01T08:08:19.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/biological868_jpg.rf.579b1ff5be51d1056445463df755d175.jpg.5q22rsmj.ingestion-6b5f5f54b8-lq86l.json",
+  "label": "organic",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:08:19.489Z",
+  "boundingBoxes": [
+    {
+      "label": "organic",
+      "x": 33,
+      "y": 0,
+      "width": 584,
+      "height": 545.5
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "58ef186c67483695e4a3d29c33194c970ddd38290627d5cec6d4ccbe0f74b9bd",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

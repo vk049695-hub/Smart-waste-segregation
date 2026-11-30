@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSort AI | Edge Waste Classification</title>
+  <meta name="description" content="Edge AI waste classifier: Metal, Organic, Paper and Plastic, running in your browser with TensorFlow.js.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="EcoSort AI home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19h10a4 4 0 0 0 0-8h-1"/><path d="M9.5 7.5 12 5l2.5 2.5"/><path d="M12 5v7"/>
+            <path d="M7 19a4 4 0 0 1-4-4 4 4 0 0 1 4-4h1"/><path d="M4.5 14.5 7 12l2.5 2.5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>EcoSort AI</strong>
+          <small>Edge waste classification</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#home" data-nav="home" class="active">Home</a>
+        <a href="#detect" data-nav="detect">Live Detection</a>
+        <a href="#testing" data-nav="testing">Testing</a>
+        <a href="#dataset" data-nav="dataset">Dataset &amp; Model</a>
+      </nav>
+      <div class="model-pill" id="modelPill" data-status="loading" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="modelPillText">Loading model</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HOME ============================ -->
+    <section class="page active" id="page-home" data-page="home">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>Edge AI</span> Real-time waste sorting</p>
+            <h1>Turn a camera into a <em>waste classifier</em>.</h1>
+            <p class="lede">
+              Show a real object to your webcam. A lightweight MobileNetV2 model running
+              locally in your browser predicts <strong>Metal</strong>, <strong>Organic</strong>,
+              <strong>Paper</strong> or <strong>Plastic</strong> — then you can confirm the result
+              with one click.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#detect">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                Start Waste Detection
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#dataset">View measured results</a>
+            </div>
+            <p class="hero-note">
+              Frames are classified in your browser. Only anonymised feedback metadata is saved on the server.
+            </p>
+          </div>
+
+          <aside class="snapshot-card" aria-label="Model snapshot">
+            <div class="snapshot-head">
+              <span class="snapshot-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+              </span>
+              <div>
+                <h2>Model snapshot</h2>
+                <p>Measured on the held-out test split</p>
+              </div>
+            </div>
+            <dl class="snapshot-list">
+              <div><dt>Test accuracy</dt><dd id="heroAccuracy" class="loading-text">Loading…</dd></div>
+              <div><dt>Macro F1</dt><dd id="heroF1" class="loading-text">Loading…</dd></div>
+              <div><dt>Input</dt><dd id="heroInput">160 × 160 RGB</dd></div>
+              <div><dt>Classes</dt><dd>4</dd></div>
+              <div><dt>Runtime</dt><dd>TensorFlow.js + INT8 ESP32 export</dd></div>
+            </dl>
+            <div class="snapshot-foot">
+              <span class="tag tag-soft" id="heroBackend">Browser inference</span>
+              <span class="tag tag-soft" id="heroDataset">Dataset: —</span>
+            </div>
+          </aside>
+        </div>
+
+        <section class="block" aria-labelledby="categoriesTitle">
+          <div class="block-head">
+            <div>
+              <p class="eyebrow">Four trained categories</p>
+              <h2 id="categoriesTitle">What the model recognises</h2>
+            </div>
+          </div>
+          <div class="category-grid">
+            <article class="category-card cat-metal">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l1 5H6z"/><path d="M6 8h12l1 12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 12h6"/></svg>
+              </span>
+              <h3>Metal</h3>
+              <p>Cans, foil, metal lids and small metal parts.</p>
+            </article>
+            <article class="category-card cat-organic">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C12 4 6 8 6 15a5 5 0 0 0 5 5c7 0 9-8 9-16z"/><path d="M4 20c2-5 6-8 11-10"/></svg>
+              </span>
+              <h3>Organic</h3>
+              <p>Food scraps, peels and compostable waste.</p>
+            </article>
+            <article class="category-card cat-paper">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+              </span>
+              <h3>Paper</h3>
+              <p>Sheets, cardboard, newspaper and packaging.</p>
+            </article>
+            <article class="category-card cat-plastic">
+              <span class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v3l-2 3v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2-3V3"/><path d="M8 12h8"/></svg>
+              </span>
+              <h3>Plastic</h3>
+              <p>Bottles, containers, caps and plastic packaging.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="howTitle">
+          <div class="block-head">
+            <div>
+              <p class="eyebrow">How it works</p>
+              <h2 id="howTitle">Three steps, no installation</h2>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="step-number">01</span>
+              <h3>Allow the camera</h3>
+              <p>Grant webcam access when prompted. Camera access requires <code>localhost</code> or HTTPS.</p>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <h3>Show one object</h3>
+              <p>Place a single item in the frame with reasonable lighting and press <em>Capture &amp; Predict</em>.</p>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <h3>Review the result</h3>
+              <p>See probabilities for all four classes. If the model is not confident, it tells you so instead of guessing.</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================ DETECT ============================ -->
+    <section class="page" id="page-detect" data-page="detect">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Live camera detection</p>
+            <h1>Classify a waste object</h1>
+            <p class="lede">Use your laptop or phone camera. One object, good light, then capture.</p>
+          </div>
+          <div class="threshold-control">
+            <label for="thresholdRange">Uncertain below <output id="thresholdValue">60%</output></label>
+            <input type="range" id="thresholdRange" min="30" max="95" step="5" value="60">
+            <p>Predictions under this confidence show a warning instead of a confident label.</p>
+          </div>
+        </div>
+
+        <div class="detect-grid">
+          <section class="camera-card" aria-labelledby="cameraTitle">
+            <div class="camera-head">
+              <h2 id="cameraTitle">Camera</h2>
+              <span class="camera-state" id="cameraState" data-state="off">Camera off</span>
+            </div>
+            <div class="video-shell" id="videoShell" data-state="off">
+              <video id="video" playsinline autoplay muted aria-label="Live camera preview"></video>
+              <div class="video-placeholder" id="videoPlaceholder">
+                <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <p>Camera preview appears here</p>
+                <small>Press “Start camera” and allow permission</small>
+              </div>
+              <div class="inference-overlay" id="inferenceOverlay" hidden>
+                <span class="spinner spinner-light" aria-hidden="true"></span>
+                <p>Analysing frame…</p>
+              </div>
+            </div>
+            <div class="camera-actions">
+              <button class="btn btn-primary" id="startCameraBtn" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                Start camera
+              </button>
+              <button class="btn btn-outline" id="stopCameraBtn" type="button" disabled>Stop camera</button>
+              <button class="btn btn-accent" id="captureBtn" type="button" disabled>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Capture &amp; predict
+              </button>
+            </div>
+            <div class="camera-error" id="cameraError" role="alert" hidden></div>
+            <p class="camera-hint">Tip: hold the object 20–50 cm away and avoid backlight. The frame is centre-cropped to a square before inference.</p>
+          </section>
+
+          <section class="result-card" aria-labelledby="resultTitle">
+            <div class="result-head">
+              <h2 id="resultTitle">Prediction result</h2>
+              <span class="result-status" id="resultStatus" data-status="idle">Waiting</span>
+            </div>
+
+            <div class="result-empty" id="resultEmpty">
+              <div class="empty-illustration" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/><path d="M4 4l3 3M17 17l3 3M17 7l3-3M4 20l3-3"/></svg>
+              </div>
+              <h3>No prediction yet</h3>
+              <p>Start the camera, place one waste item in view, and capture a frame.</p>
+            </div>
+
+            <div class="result-body" id="resultBody" hidden>
+              <div class="result-top">
+                <figure class="capture-thumb">
+                  <img id="capturedImage" alt="Captured camera frame">
+                </figure>
+                <div class="result-verdict" id="verdictBox">
+                  <p class="verdict-label">Predicted category</p>
+                  <p class="verdict-class" id="predictedClass">—</p>
+                  <p class="verdict-confidence"><strong id="confidenceValue">0%</strong> confidence</p>
+                  <p class="verdict-note" id="verdictNote"></p>
+                </div>
+              </div>
+
+              <div class="probability-list" id="probabilityList" aria-label="Class probabilities"></div>
+
+              <div class="feedback-box" id="feedbackBox">
+                <p class="feedback-question">Was this prediction correct?</p>
+                <div class="feedback-actions" id="feedbackActions">
+                  <button class="btn btn-small btn-yes" id="feedbackYes" type="button">Yes</button>
+                  <button class="btn btn-small btn-no" id="feedbackNo" type="button">No</button>
+                </div>
+                <div class="feedback-correction" id="feedbackCorrection" hidden>
+                  <label for="trueLabelSelect">Select the correct category</label>
+                  <div class="correction-row">
+                    <select id="trueLabelSelect"></select>
+                    <button class="btn btn-small btn-primary" id="feedbackSubmit" type="button">Save feedback</button>
+                  </div>
+                </div>
+                <p class="feedback-status" id="feedbackStatus" hidden></p>
+              </div>
+
+              <div class="result-actions">
+                <button class="btn btn-outline" id="resetResultBtn" type="button">Test another object</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ TESTING ============================ -->
+    <section class="page" id="page-testing" data-page="testing">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Session testing dashboard</p>
+            <h1>Your predictions in this session</h1>
+            <p class="lede">Every capture is listed below. Feedback is stored separately and never used to retrain automatically.</p>
+          </div>
+          <button class="btn btn-outline btn-small" id="resetSessionBtn" type="button">Reset session</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p class="stat-label">Predictions</p>
+            <p class="stat-value" id="statTotal">0</p>
+            <p class="stat-foot" id="statTotalFoot">No captures yet</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Average confidence</p>
+            <p class="stat-value" id="statConfidence">—</p>
+            <p class="stat-foot">Across this session</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Feedback received</p>
+            <p class="stat-value" id="statFeedback">0</p>
+            <p class="stat-foot" id="statFeedbackFoot">Yes / No responses</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Feedback accuracy</p>
+            <p class="stat-value" id="statFeedbackAccuracy">—</p>
+            <p class="stat-foot">Correct ÷ feedback given</p>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Predictions by category</h2>
+              <span class="muted" id="categoryChartTotal">0 total</span>
+            </div>
+            <div class="bar-chart" id="categoryChart"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Confidence distribution</h2>
+              <span class="muted">10-point bins</span>
+            </div>
+            <div class="bar-chart compact" id="confidenceChart"></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Prediction history</h2>
+            <span class="muted">Latest 40 shown</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Frame</th>
+                  <th scope="col">Prediction</th>
+                  <th scope="col">Confidence</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Feedback</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="historyEmpty">
+            <p>No predictions in this session yet.</p>
+            <a class="btn btn-small btn-primary" href="#detect">Open live detection</a>
+          </div>
+        </article>
+
+        <article class="panel panel-soft">
+          <h2>Stored feedback</h2>
+          <p class="muted">
+            Feedback is appended to <code>data/feedback/feedback.jsonl</code> on the server, separate from
+            <code>Dataset/</code>. It is never fed back into training automatically.
+          </p>
+          <p class="muted" id="serverFeedbackStats">Checking stored feedback…</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ DATASET ============================ -->
+    <section class="page" id="page-dataset" data-page="dataset">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Dataset &amp; model performance</p>
+            <h1>Measured, not estimated</h1>
+            <p class="lede">All numbers below come from the training pipeline and the held-out test split.</p>
+          </div>
+          <button class="btn btn-outline btn-small" id="reloadDatasetBtn" type="button">Reload data</button>
+        </div>
+
+        <div class="notice notice-error" id="datasetError" hidden></div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><p class="stat-label">Dataset images</p><p class="stat-value" id="dsTotal">—</p><p class="stat-foot">Valid images used</p></article>
+          <article class="stat-card"><p class="stat-label">Training</p><p class="stat-value" id="dsTrain">—</p><p class="stat-foot">70% split</p></article>
+          <article class="stat-card"><p class="stat-label">Validation</p><p class="stat-value" id="dsVal">—</p><p class="stat-foot">15% split</p></article>
+          <article class="stat-card"><p class="stat-label">Test</p><p class="stat-value" id="dsTest">—</p><p class="stat-foot">15% split</p></article>
+        </div>
+
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-head"><h2>Category distribution</h2><span class="muted" id="dsClassTotal"></span></div>
+            <div class="table-wrap">
+              <table class="data-table" id="classTable">
+                <thead><tr><th scope="col">Category</th><th scope="col">Total</th><th scope="col">Train</th><th scope="col">Val</th><th scope="col">Test</th><th scope="col">Share</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="bar-chart class-distribution" id="classDistribution"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head"><h2>Test metrics</h2><span class="muted" id="metricTestCount"></span></div>
+            <div class="metric-grid">
+              <div class="metric-tile"><p class="metric-label">Accuracy</p><p class="metric-value" id="metricAccuracy">—</p></div>
+              <div class="metric-tile"><p class="metric-label">Macro F1</p><p class="metric-value" id="metricMacroF1">—</p></div>
+              <div class="metric-tile"><p class="metric-label">Weighted F1</p><p class="metric-value" id="metricWeightedF1">—</p></div>
+              <div class="metric-tile"><p class="metric-label">Top-2 accuracy</p><p class="metric-value" id="metricTop2">—</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="perClassTable">
+                <thead><tr><th scope="col">Category</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Test images</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="muted small" id="perSourceText"></p>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <figure class="panel figure-panel">
+            <figcaption><h2>Confusion matrix</h2><p class="muted">Rows = actual, columns = predicted</p></figcaption>
+            <img id="confusionImage" alt="Confusion matrix of the test set" loading="lazy">
+          </figure>
+          <figure class="panel figure-panel">
+            <figcaption><h2>Training history</h2><p class="muted">Head training followed by fine-tuning</p></figcaption>
+            <img id="historyImage" alt="Training and validation accuracy and loss curves" loading="lazy">
+          </figure>
+        </div>
+
+        <figure class="panel figure-panel">
+          <figcaption><h2>Prediction samples</h2><p class="muted">Actual vs predicted on held-out test images</p></figcaption>
+          <img id="samplesImage" alt="Sample test predictions" loading="lazy">
+        </figure>
+
+        <div class="two-col">
+          <article class="panel">
+            <h2>Data quality report</h2>
+            <ul class="quality-list" id="qualityList">
+              <li>Loading report…</li>
+            </ul>
+            <p class="muted small">Source folders are read-only. Duplicate groups are kept inside one split to prevent leakage.</p>
+          </article>
+
+          <article class="panel">
+            <h2>Deployment artifacts</h2>
+            <ul class="quality-list" id="exportList">
+              <li>Loading export report…</li>
+            </ul>
+            <div class="notice notice-warn" id="esp32Notice" hidden></div>
+          </article>
+        </div>
+
+        <article class="panel panel-soft">
+          <h2>Data sources</h2>
+          <ul class="source-list" id="sourceList">
+            <li>Loading…</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EcoSort AI</strong> · Edge AI-powered intelligent waste classification</p>
+      <p class="muted">TensorFlow · TensorFlow.js · FastAPI · TFLite Micro export for ESP32-S3</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/vendor/tf.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

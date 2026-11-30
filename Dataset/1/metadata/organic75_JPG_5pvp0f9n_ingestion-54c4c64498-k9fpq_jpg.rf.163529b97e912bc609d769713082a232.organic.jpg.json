@@ -1,0 +1,70 @@
+{
+  "id": 1852859386,
+  "filename": "organic75_JPG_5pvp0f9n_ingestion-54c4c64498-k9fpq_jpg.rf.163529b97e912bc609d769713082a232",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:09:38.000Z",
+  "lastModified": "2025-05-01T08:09:38.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/organic75_JPG_5pvp0f9n_ingestion-54c4c64498-k9fpq_jpg.rf.163529b97e912bc609d769713082a232.jpg.5q22u9t9.ingestion-6b5f5f54b8-cvkcx.json",
+  "label": "organic",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:09:38.557Z",
+  "boundingBoxes": [
+    {
+      "label": "organic",
+      "x": 190,
+      "y": 80,
+      "width": 263.5,
+      "height": 422
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "08803870aa5fce41d2bd37ca6effb951c3d3579830761e5f1f30a776ab7f7c45",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

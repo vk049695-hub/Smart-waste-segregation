@@ -1,0 +1,380 @@
+{
+  "evaluated_at": "2026-11-29T14:57:30.756188+00:00",
+  "model_path": "models/best_model.keras",
+  "model_size_bytes": 8868320,
+  "test_images": 442,
+  "accuracy": 0.9049773755656109,
+  "top2_accuracy": 0.9864253393665159,
+  "macro_precision": 0.9096958186823465,
+  "macro_recall": 0.9118937308058879,
+  "macro_f1": 0.9106113851139854,
+  "weighted_precision": 0.904501652583494,
+  "weighted_recall": 0.9049773755656109,
+  "weighted_f1": 0.9045971296203067,
+  "per_class": {
+    "metal": {
+      "display_name": "Metal",
+      "precision": 0.8985507246376812,
+      "recall": 0.8857142857142857,
+      "f1": 0.8920863309352518,
+      "support": 140
+    },
+    "organic": {
+      "display_name": "Organic",
+      "precision": 0.9545454545454546,
+      "recall": 1.0,
+      "f1": 0.9767441860465116,
+      "support": 84
+    },
+    "paper": {
+      "display_name": "Paper",
+      "precision": 0.9054054054054054,
+      "recall": 0.881578947368421,
+      "f1": 0.8933333333333333,
+      "support": 76
+    },
+    "plastic": {
+      "display_name": "Plastic",
+      "precision": 0.8802816901408451,
+      "recall": 0.8802816901408451,
+      "f1": 0.8802816901408451,
+      "support": 142
+    }
+  },
+  "per_source": {
+    "edge_impulse": {
+      "images": 71,
+      "accuracy": 0.8873239436619719,
+      "mean_confidence": 0.9395483136177063,
+      "per_class_support": {
+        "metal": 36,
+        "organic": 24,
+        "paper": 4,
+        "plastic": 7
+      }
+    },
+    "realwaste": {
+      "images": 371,
+      "accuracy": 0.9083557951482479,
+      "mean_confidence": 0.9153431057929993,
+      "per_class_support": {
+        "metal": 104,
+        "organic": 60,
+        "paper": 72,
+        "plastic": 135
+      }
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "metal",
+      "organic",
+      "paper",
+      "plastic"
+    ],
+    "display_names": [
+      "Metal",
+      "Organic",
+      "Paper",
+      "Plastic"
+    ],
+    "counts": [
+      [
+        124,
+        2,
+        3,
+        11
+      ],
+      [
+        0,
+        84,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        67,
+        6
+      ],
+      [
+        11,
+        2,
+        4,
+        125
+      ]
+    ],
+    "normalized": [
+      [
+        0.8857,
+        0.0143,
+        0.0214,
+        0.0786
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0395,
+        0.0,
+        0.8816,
+        0.0789
+      ],
+      [
+        0.0775,
+        0.0141,
+        0.0282,
+        0.8803
+      ]
+    ]
+  },
+  "confidence_threshold": 0.6,
+  "threshold_table": [
+    {
+      "threshold": 0.4,
+      "coverage": 1.0,
+      "confident_predictions": 442,
+      "uncertain_predictions": 0,
+      "accuracy_on_confident": 0.9049773755656109
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.9886877828054299,
+      "confident_predictions": 437,
+      "uncertain_predictions": 5,
+      "accuracy_on_confident": 0.9107551487414187
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.9592760180995475,
+      "confident_predictions": 424,
+      "uncertain_predictions": 18,
+      "accuracy_on_confident": 0.9245283018867925
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.9389140271493213,
+      "confident_predictions": 415,
+      "uncertain_predictions": 27,
+      "accuracy_on_confident": 0.9373493975903614
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.920814479638009,
+      "confident_predictions": 407,
+      "uncertain_predictions": 35,
+      "accuracy_on_confident": 0.9484029484029484
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.8936651583710408,
+      "confident_predictions": 395,
+      "uncertain_predictions": 47,
+      "accuracy_on_confident": 0.959493670886076
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.8665158371040724,
+      "confident_predictions": 383,
+      "uncertain_predictions": 59,
+      "accuracy_on_confident": 0.9660574412532638
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.8506787330316742,
+      "confident_predictions": 376,
+      "uncertain_predictions": 66,
+      "accuracy_on_confident": 0.9680851063829787
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.7579185520361991,
+      "confident_predictions": 335,
+      "uncertain_predictions": 107,
+      "accuracy_on_confident": 0.9850746268656716
+    }
+  ],
+  "training": {
+    "train_accuracy": 0.9533972144126892,
+    "validation_accuracy": 0.9144144058227539,
+    "best_val_accuracy": 0.9144144058227539
+  },
+  "test_set": {
+    "train": 2296,
+    "val": 444,
+    "test": 442
+  },
+  "sample_predictions": [
+    {
+      "path": "Dataset/1/images/metal477_jpg.rf.e6d2c284f80bfbf1975828f6c7e38812.metal.jpg",
+      "source": "edge_impulse",
+      "actual": "metal",
+      "predicted": "metal",
+      "confidence": 0.848,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.848,
+        "organic": 0.0087,
+        "paper": 0.0001,
+        "plastic": 0.1433
+      }
+    },
+    {
+      "path": "Dataset/1/images/metal129_jpg.rf.890a93edb609862d45aa68158a20439d.metal, metal.jpg",
+      "source": "edge_impulse",
+      "actual": "metal",
+      "predicted": "metal",
+      "confidence": 1.0,
+      "correct": true,
+      "probabilities": {
+        "metal": 1.0,
+        "organic": 0.0,
+        "paper": 0.0,
+        "plastic": 0.0
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Metal/Metal_320.jpg",
+      "source": "realwaste",
+      "actual": "metal",
+      "predicted": "plastic",
+      "confidence": 0.4139,
+      "correct": false,
+      "probabilities": {
+        "metal": 0.2526,
+        "organic": 0.3161,
+        "paper": 0.0174,
+        "plastic": 0.4139
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_134.jpg",
+      "source": "realwaste",
+      "actual": "organic",
+      "predicted": "organic",
+      "confidence": 0.994,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.0,
+        "organic": 0.994,
+        "paper": 0.0027,
+        "plastic": 0.0032
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_119.jpg",
+      "source": "realwaste",
+      "actual": "organic",
+      "predicted": "organic",
+      "confidence": 0.9999,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.0,
+        "organic": 0.9999,
+        "paper": 0.0,
+        "plastic": 0.0001
+      }
+    },
+    {
+      "path": "Dataset/1/images/biological788_jpg.rf.27f8cc01936aebf305ad6df8d4193f16.organic, organic, organic, organic, organic, organic, organic.jpg",
+      "source": "edge_impulse",
+      "actual": "organic",
+      "predicted": "organic",
+      "confidence": 0.9999,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.0001,
+        "organic": 0.9999,
+        "paper": 0.0,
+        "plastic": 0.0
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Paper/Paper_154.jpg",
+      "source": "realwaste",
+      "actual": "paper",
+      "predicted": "paper",
+      "confidence": 0.7217,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.0006,
+        "organic": 0.0023,
+        "paper": 0.7217,
+        "plastic": 0.2753
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Paper/Paper_490.jpg",
+      "source": "realwaste",
+      "actual": "paper",
+      "predicted": "paper",
+      "confidence": 0.993,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.0039,
+        "organic": 0.0,
+        "paper": 0.993,
+        "plastic": 0.003
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Paper/Paper_149.jpg",
+      "source": "realwaste",
+      "actual": "paper",
+      "predicted": "paper",
+      "confidence": 0.9989,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.0001,
+        "organic": 0.0,
+        "paper": 0.9989,
+        "plastic": 0.0009
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Plastic/Plastic_723.jpg",
+      "source": "realwaste",
+      "actual": "plastic",
+      "predicted": "metal",
+      "confidence": 0.6367,
+      "correct": false,
+      "probabilities": {
+        "metal": 0.6367,
+        "organic": 0.0006,
+        "paper": 0.0355,
+        "plastic": 0.3273
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Plastic/Plastic_12.jpg",
+      "source": "realwaste",
+      "actual": "plastic",
+      "predicted": "plastic",
+      "confidence": 0.6726,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.3232,
+        "organic": 0.0036,
+        "paper": 0.0005,
+        "plastic": 0.6726
+      }
+    },
+    {
+      "path": "Dataset/realwaste-main/RealWaste/Plastic/Plastic_116.jpg",
+      "source": "realwaste",
+      "actual": "plastic",
+      "predicted": "plastic",
+      "confidence": 0.8947,
+      "correct": true,
+      "probabilities": {
+        "metal": 0.0839,
+        "organic": 0.0001,
+        "paper": 0.0213,
+        "plastic": 0.8947
+      }
+    }
+  ]
+}

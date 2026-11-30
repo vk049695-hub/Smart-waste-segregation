@@ -1,0 +1,119 @@
+{
+  "id": 1852862369,
+  "filename": "biological736_jpg.rf.a5accd936e8271241239b34904bc1c03",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:16:29.000Z",
+  "lastModified": "2025-05-01T08:16:29.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/biological736_jpg.rf.a5accd936e8271241239b34904bc1c03.jpg.5q23arga.ingestion-6b5f5f54b8-bbcft.json",
+  "label": "organic, organic, organic, organic, organic, organic, organic, organic",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:16:29.795Z",
+  "boundingBoxes": [
+    {
+      "label": "organic",
+      "x": 220,
+      "y": 370,
+      "width": 102.5,
+      "height": 186.5
+    },
+    {
+      "label": "organic",
+      "x": 442,
+      "y": 171,
+      "width": 113,
+      "height": 167.5
+    },
+    {
+      "label": "organic",
+      "x": 282,
+      "y": 91,
+      "width": 128,
+      "height": 251.5
+    },
+    {
+      "label": "organic",
+      "x": 173,
+      "y": 213,
+      "width": 126,
+      "height": 164
+    },
+    {
+      "label": "organic",
+      "x": 64,
+      "y": 92,
+      "width": 514,
+      "height": 465
+    },
+    {
+      "label": "organic",
+      "x": 64,
+      "y": 194,
+      "width": 94,
+      "height": 190.5
+    },
+    {
+      "label": "organic",
+      "x": 454,
+      "y": 301,
+      "width": 121.5,
+      "height": 194.5
+    },
+    {
+      "label": "organic",
+      "x": 124,
+      "y": 149,
+      "width": 106.5,
+      "height": 160
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "f400fde35fd357c01d89a4bdc982fa3b2131baa4f92341e3a2bdd56f9739e081",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

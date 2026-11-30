@@ -1,0 +1,24 @@
+Waste classification - independent test set
+Model: best_model.keras
+Test images: 442
+Accuracy: 0.9050
+Macro precision/recall/F1: 0.9097 / 0.9119 / 0.9106
+Weighted precision/recall/F1: 0.9045 / 0.9050 / 0.9046
+Top-2 accuracy: 0.9864
+
+Per class:
+  Metal    precision 0.8986  recall 0.8857  f1 0.8921  support 140
+  Organic  precision 0.9545  recall 1.0000  f1 0.9767  support 84
+  Paper    precision 0.9054  recall 0.8816  f1 0.8933  support 76
+  Plastic  precision 0.8803  recall 0.8803  f1 0.8803  support 142
+
+Confusion matrix rows=true, columns=predicted:
+           Metal   Organic     Paper   Plastic
+   Metal       124         2         3        11
+ Organic         0        84         0         0
+   Paper         3         0        67         6
+ Plastic        11         2         4       125
+
+Per source:
+  edge_impulse: accuracy 0.8873 on 71 images
+  realwaste: accuracy 0.9084 on 371 images

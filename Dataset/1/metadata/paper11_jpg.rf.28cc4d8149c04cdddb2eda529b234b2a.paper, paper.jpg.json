@@ -1,0 +1,77 @@
+{
+  "id": 1852862678,
+  "filename": "paper11_jpg.rf.28cc4d8149c04cdddb2eda529b234b2a",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:17:18.000Z",
+  "lastModified": "2025-05-01T08:17:18.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/paper11_jpg.rf.28cc4d8149c04cdddb2eda529b234b2a.jpg.5q23cb50.ingestion-6b5f5f54b8-bbcft.json",
+  "label": "paper, paper",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:17:18.557Z",
+  "boundingBoxes": [
+    {
+      "label": "paper",
+      "x": 152,
+      "y": 105,
+      "width": 287.5,
+      "height": 410
+    },
+    {
+      "label": "paper",
+      "x": 0,
+      "y": 0,
+      "width": 639,
+      "height": 638
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "f980db38704f71c6cdacd81b7fc3dd63defae14a594821457b4b382117e57815",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

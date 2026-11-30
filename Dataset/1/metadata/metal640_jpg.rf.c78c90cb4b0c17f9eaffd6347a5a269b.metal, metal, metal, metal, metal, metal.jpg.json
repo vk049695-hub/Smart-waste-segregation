@@ -1,0 +1,105 @@
+{
+  "id": 1852862647,
+  "filename": "metal640_jpg.rf.c78c90cb4b0c17f9eaffd6347a5a269b",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:17:08.000Z",
+  "lastModified": "2025-05-01T08:17:08.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/metal640_jpg.rf.c78c90cb4b0c17f9eaffd6347a5a269b.jpg.5q23c11n.ingestion-6b5f5f54b8-cvkcx.json",
+  "label": "metal, metal, metal, metal, metal, metal",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:17:08.231Z",
+  "boundingBoxes": [
+    {
+      "label": "metal",
+      "x": 170,
+      "y": 347,
+      "width": 144.5,
+      "height": 241
+    },
+    {
+      "label": "metal",
+      "x": 285,
+      "y": 27,
+      "width": 95,
+      "height": 252
+    },
+    {
+      "label": "metal",
+      "x": 171,
+      "y": 23,
+      "width": 323,
+      "height": 591
+    },
+    {
+      "label": "metal",
+      "x": 364,
+      "y": 456,
+      "width": 129.5,
+      "height": 165.5
+    },
+    {
+      "label": "metal",
+      "x": 364,
+      "y": 520,
+      "width": 99,
+      "height": 101.5
+    },
+    {
+      "label": "metal",
+      "x": 235,
+      "y": 211,
+      "width": 58,
+      "height": 214.5
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "b95751269cd3b96a346a37f3b919ae0ac7f8b2f10eedf188312b46c14a4af869",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

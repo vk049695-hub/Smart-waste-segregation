@@ -1,0 +1,112 @@
+{
+  "id": 1852862353,
+  "filename": "biological703_jpg.rf.719a465e7fc7197ead25634b446e8906",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:16:29.000Z",
+  "lastModified": "2025-05-01T08:16:29.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/biological703_jpg.rf.719a465e7fc7197ead25634b446e8906.jpg.5q23ar10.ingestion-6b5f5f54b8-lq86l.json",
+  "label": "organic, organic, organic, organic, organic, organic, organic",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:16:29.331Z",
+  "boundingBoxes": [
+    {
+      "label": "organic",
+      "x": 177,
+      "y": 295,
+      "width": 157.5,
+      "height": 214.5
+    },
+    {
+      "label": "organic",
+      "x": 49,
+      "y": 67,
+      "width": 303,
+      "height": 362
+    },
+    {
+      "label": "organic",
+      "x": 344,
+      "y": 312,
+      "width": 133.5,
+      "height": 171
+    },
+    {
+      "label": "organic",
+      "x": 454,
+      "y": 248,
+      "width": 138,
+      "height": 207.5
+    },
+    {
+      "label": "organic",
+      "x": 335,
+      "y": 218,
+      "width": 257,
+      "height": 268
+    },
+    {
+      "label": "organic",
+      "x": 332,
+      "y": 218,
+      "width": 140.5,
+      "height": 167.5
+    },
+    {
+      "label": "organic",
+      "x": 49,
+      "y": 67,
+      "width": 543,
+      "height": 439
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "ff24950ffe9346a1812771aa677e4f3e62b494a5f45b55c83aea57b820fb26fa",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

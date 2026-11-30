@@ -1,0 +1,198 @@
+TensorFlow 2.18.1 | Keras 3.15.1
+Images -> train 2296, val 444, test 442
+Class weights: {'metal': 0.747, 'organic': 1.397, 'paper': 1.515, 'plastic': 0.778}
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_0.5_160_no_top.h5
+
+[1m      0/3201480[0m [37m====================[0m [1m0s[0m 0s/step
+[1m  16384/3201480[0m [37m====================[0m [1m30s[0m 10us/step
+[1m  32768/3201480[0m [37m====================[0m [1m21s[0m 7us/step 
+[1m  49152/3201480[0m [37m====================[0m [1m23s[0m 8us/step
+[1m  81920/3201480[0m [37m====================[0m [1m22s[0m 7us/step
+[1m 114688/3201480[0m [37m====================[0m [1m17s[0m 6us/step
+[1m 147456/3201480[0m [37m====================[0m [1m15s[0m 5us/step
+[1m 180224/3201480[0m [32m=[0m[37m===================[0m [1m13s[0m 5us/step
+[1m 212992/3201480[0m [32m=[0m[37m===================[0m [1m12s[0m 4us/step
+[1m 245760/3201480[0m [32m=[0m[37m===================[0m [1m11s[0m 4us/step
+[1m 311296/3201480[0m [32m=[0m[37m===================[0m [1m9s[0m 3us/step 
+[1m 376832/3201480[0m [32m==[0m[37m==================[0m [1m7s[0m 3us/step
+[1m 442368/3201480[0m [32m==[0m[37m==================[0m [1m6s[0m 2us/step
+[1m 507904/3201480[0m [32m===[0m[37m=================[0m [1m6s[0m 2us/step
+[1m 622592/3201480[0m [32m===[0m[37m=================[0m [1m4s[0m 2us/step
+[1m 761856/3201480[0m [32m====[0m[37m================[0m [1m4s[0m 2us/step
+[1m 901120/3201480[0m [32m=====[0m[37m===============[0m [1m3s[0m 1us/step
+[1m1081344/3201480[0m [32m======[0m[37m==============[0m [1m2s[0m 1us/step
+[1m1294336/3201480[0m [32m========[0m[37m============[0m [1m2s[0m 1us/step
+[1m1572864/3201480[0m [32m=========[0m[37m===========[0m [1m1s[0m 1us/step
+[1m1900544/3201480[0m [32m===========[0m[37m=========[0m [1m1s[0m 1us/step
+[1m2301952/3201480[0m [32m==============[0m[37m======[0m [1m0s[0m 1us/step
+[1m2777088/3201480[0m [32m=================[0m[37m===[0m [1m0s[0m 1us/step
+[1m3201480/3201480[0m [32m====================[0m[37m[0m [1m2s[0m 1us/step
+Model: "waste_mobilenetv2"
++--------------------------------------------------------------------------+
+| Layer (type)                    | Output Shape           |       Param # |
+|---------------------------------+------------------------+---------------|
+| image (InputLayer)              | (None, 160, 160, 3)    |             0 |
+|---------------------------------+------------------------+---------------|
+| preprocess (Rescaling)          | (None, 160, 160, 3)    |             0 |
+|---------------------------------+------------------------+---------------|
+| mobilenetv2_0.50_160            | (None, 5, 5, 1280)     |       706,224 |
+| (Functional)                    |                        |               |
+|---------------------------------+------------------------+---------------|
+| gap (GlobalAveragePooling2D)    | (None, 1280)           |             0 |
+|---------------------------------+------------------------+---------------|
+| dropout (Dropout)               | (None, 1280)           |             0 |
+|---------------------------------+------------------------+---------------|
+| predictions (Dense)             | (None, 4)              |         5,124 |
++--------------------------------------------------------------------------+
+ Total params: 711,348 (2.71 MB)
+ Trainable params: 5,124 (20.02 KB)
+ Non-trainable params: 706,224 (2.69 MB)
+D:\VIJAY\Documents\Smart waste segregation\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+
+=== Stage 1: training the classification head ===
+Epoch 1/10
+
+Epoch 1: val_accuracy improved from None to 0.81532, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 1: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 24s - 328ms/step - accuracy: 0.6485 - loss: 0.8298 - top2_accuracy: 0.8554 - val_accuracy: 0.8153 - val_loss: 0.4692 - val_top2_accuracy: 0.9640 - learning_rate: 0.0010
+Epoch 2/10
+
+Epoch 2: val_accuracy improved from 0.81532 to 0.83108, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 2: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 14s - 200ms/step - accuracy: 0.7953 - loss: 0.4730 - top2_accuracy: 0.9503 - val_accuracy: 0.8311 - val_loss: 0.4099 - val_top2_accuracy: 0.9775 - learning_rate: 0.0010
+Epoch 3/10
+
+Epoch 3: val_accuracy did not improve from 0.83108
+72/72 - 13s - 185ms/step - accuracy: 0.8314 - loss: 0.4091 - top2_accuracy: 0.9699 - val_accuracy: 0.8311 - val_loss: 0.3782 - val_top2_accuracy: 0.9707 - learning_rate: 0.0010
+Epoch 4/10
+
+Epoch 4: val_accuracy improved from 0.83108 to 0.84009, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 4: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 22s - 312ms/step - accuracy: 0.8506 - loss: 0.3506 - top2_accuracy: 0.9730 - val_accuracy: 0.8401 - val_loss: 0.3829 - val_top2_accuracy: 0.9730 - learning_rate: 0.0010
+Epoch 5/10
+
+Epoch 5: val_accuracy improved from 0.84009 to 0.85811, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 5: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 13s - 184ms/step - accuracy: 0.8611 - loss: 0.3338 - top2_accuracy: 0.9730 - val_accuracy: 0.8581 - val_loss: 0.3362 - val_top2_accuracy: 0.9730 - learning_rate: 0.0010
+Epoch 6/10
+
+Epoch 6: val_accuracy improved from 0.85811 to 0.86712, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 6: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 15s - 209ms/step - accuracy: 0.8759 - loss: 0.3010 - top2_accuracy: 0.9804 - val_accuracy: 0.8671 - val_loss: 0.3132 - val_top2_accuracy: 0.9820 - learning_rate: 0.0010
+Epoch 7/10
+
+Epoch 7: val_accuracy improved from 0.86712 to 0.87162, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 7: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 12s - 160ms/step - accuracy: 0.8785 - loss: 0.2804 - top2_accuracy: 0.9843 - val_accuracy: 0.8716 - val_loss: 0.3054 - val_top2_accuracy: 0.9797 - learning_rate: 0.0010
+Epoch 8/10
+
+Epoch 8: val_accuracy improved from 0.87162 to 0.88514, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 8: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 13s - 174ms/step - accuracy: 0.8846 - loss: 0.2673 - top2_accuracy: 0.9843 - val_accuracy: 0.8851 - val_loss: 0.3053 - val_top2_accuracy: 0.9820 - learning_rate: 0.0010
+Epoch 9/10
+
+Epoch 9: val_accuracy did not improve from 0.88514
+72/72 - 14s - 193ms/step - accuracy: 0.8872 - loss: 0.2587 - top2_accuracy: 0.9821 - val_accuracy: 0.8739 - val_loss: 0.2990 - val_top2_accuracy: 0.9842 - learning_rate: 0.0010
+Epoch 10/10
+
+Epoch 10: val_accuracy did not improve from 0.88514
+72/72 - 16s - 224ms/step - accuracy: 0.8894 - loss: 0.2468 - top2_accuracy: 0.9852 - val_accuracy: 0.8716 - val_loss: 0.2971 - val_top2_accuracy: 0.9775 - learning_rate: 0.0010
+Restoring model weights from the end of the best epoch: 10.
+Stage 1 best val_accuracy=0.8851, val_loss=0.2971
+
+=== Stage 2: fine-tuning the backbone ===
+Trainable parameters after unfreeze: 674,260
+Epoch 1/15
+
+Epoch 1: val_accuracy improved from 0.88514 to 0.89414, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 1: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 40s - 561ms/step - accuracy: 0.8894 - loss: 0.2377 - top2_accuracy: 0.9852 - val_accuracy: 0.8941 - val_loss: 0.2791 - val_top2_accuracy: 0.9820 - learning_rate: 2.0000e-05
+Epoch 2/15
+
+Epoch 2: val_accuracy did not improve from 0.89414
+72/72 - 27s - 368ms/step - accuracy: 0.9085 - loss: 0.2109 - top2_accuracy: 0.9904 - val_accuracy: 0.8941 - val_loss: 0.2705 - val_top2_accuracy: 0.9820 - learning_rate: 2.0000e-05
+Epoch 3/15
+
+Epoch 3: val_accuracy improved from 0.89414 to 0.90090, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 3: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 26s - 361ms/step - accuracy: 0.9094 - loss: 0.1893 - top2_accuracy: 0.9922 - val_accuracy: 0.9009 - val_loss: 0.2608 - val_top2_accuracy: 0.9865 - learning_rate: 2.0000e-05
+Epoch 4/15
+
+Epoch 4: val_accuracy improved from 0.90090 to 0.91441, saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+
+Epoch 4: finished saving model to D:\VIJAY\Documents\Smart waste segregation\models\best_model.keras
+72/72 - 28s - 382ms/step - accuracy: 0.9368 - loss: 0.1534 - top2_accuracy: 0.9952 - val_accuracy: 0.9144 - val_loss: 0.2414 - val_top2_accuracy: 0.9865 - learning_rate: 2.0000e-05
+Epoch 5/15
+
+Epoch 5: val_accuracy did not improve from 0.91441
+72/72 - 29s - 403ms/step - accuracy: 0.9281 - loss: 0.1560 - top2_accuracy: 0.9926 - val_accuracy: 0.9144 - val_loss: 0.2372 - val_top2_accuracy: 0.9887 - learning_rate: 2.0000e-05
+Epoch 6/15
+
+Epoch 6: val_accuracy did not improve from 0.91441
+72/72 - 29s - 402ms/step - accuracy: 0.9338 - loss: 0.1474 - top2_accuracy: 0.9926 - val_accuracy: 0.8964 - val_loss: 0.2500 - val_top2_accuracy: 0.9842 - learning_rate: 2.0000e-05
+Epoch 7/15
+
+Epoch 7: val_accuracy did not improve from 0.91441
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 9.999999747378752e-06.
+72/72 - 21s - 292ms/step - accuracy: 0.9438 - loss: 0.1290 - top2_accuracy: 0.9965 - val_accuracy: 0.9054 - val_loss: 0.2511 - val_top2_accuracy: 0.9842 - learning_rate: 2.0000e-05
+Epoch 8/15
+
+Epoch 8: val_accuracy did not improve from 0.91441
+72/72 - 31s - 434ms/step - accuracy: 0.9564 - loss: 0.1116 - top2_accuracy: 0.9961 - val_accuracy: 0.9122 - val_loss: 0.2343 - val_top2_accuracy: 0.9910 - learning_rate: 1.0000e-05
+Epoch 9/15
+
+Epoch 9: val_accuracy did not improve from 0.91441
+72/72 - 31s - 435ms/step - accuracy: 0.9534 - loss: 0.1023 - top2_accuracy: 0.9956 - val_accuracy: 0.9122 - val_loss: 0.2391 - val_top2_accuracy: 0.9887 - learning_rate: 1.0000e-05
+Epoch 10/15
+
+Epoch 10: val_accuracy did not improve from 0.91441
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 4.999999873689376e-06.
+72/72 - 23s - 313ms/step - accuracy: 0.9512 - loss: 0.1115 - top2_accuracy: 0.9965 - val_accuracy: 0.9122 - val_loss: 0.2388 - val_top2_accuracy: 0.9865 - learning_rate: 1.0000e-05
+Epoch 11/15
+
+Epoch 11: val_accuracy did not improve from 0.91441
+72/72 - 59s - 820ms/step - accuracy: 0.9551 - loss: 0.0998 - top2_accuracy: 0.9974 - val_accuracy: 0.9122 - val_loss: 0.2318 - val_top2_accuracy: 0.9910 - learning_rate: 5.0000e-06
+Epoch 12/15
+
+Epoch 12: val_accuracy did not improve from 0.91441
+72/72 - 27s - 369ms/step - accuracy: 0.9582 - loss: 0.0953 - top2_accuracy: 0.9974 - val_accuracy: 0.9122 - val_loss: 0.2327 - val_top2_accuracy: 0.9887 - learning_rate: 5.0000e-06
+Epoch 13/15
+
+Epoch 13: val_accuracy did not improve from 0.91441
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 2.499999936844688e-06.
+72/72 - 27s - 377ms/step - accuracy: 0.9634 - loss: 0.0950 - top2_accuracy: 0.9991 - val_accuracy: 0.9099 - val_loss: 0.2323 - val_top2_accuracy: 0.9910 - learning_rate: 5.0000e-06
+Epoch 14/15
+
+Epoch 14: val_accuracy did not improve from 0.91441
+72/72 - 26s - 366ms/step - accuracy: 0.9617 - loss: 0.0915 - top2_accuracy: 0.9965 - val_accuracy: 0.9144 - val_loss: 0.2351 - val_top2_accuracy: 0.9865 - learning_rate: 2.5000e-06
+Epoch 15/15
+
+Epoch 15: val_accuracy did not improve from 0.91441
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 1.249999968422344e-06.
+72/72 - 28s - 390ms/step - accuracy: 0.9621 - loss: 0.0840 - top2_accuracy: 0.9987 - val_accuracy: 0.9122 - val_loss: 0.2334 - val_top2_accuracy: 0.9887 - learning_rate: 2.5000e-06
+Restoring model weights from the end of the best epoch: 11.
+Traceback (most recent call last):
+  File "D:\VIJAY\Documents\Smart waste segregation\training\train.py", line 273, in <module>
+    main()
+  File "D:\VIJAY\Documents\Smart waste segregation\training\train.py", line 206, in main
+    loss, accuracy, top2 = best_model.evaluate(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\VIJAY\Documents\Smart waste segregation\.venv\Lib\site-packages\keras\src\utils\traceback_utils.py", line 122, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "D:\VIJAY\Documents\Smart waste segregation\.venv\Lib\site-packages\keras\src\trainers\trainer.py", line 1122, in _assert_compile_called
+    raise ValueError(msg)
+ValueError: You must call `compile()` before using the model.

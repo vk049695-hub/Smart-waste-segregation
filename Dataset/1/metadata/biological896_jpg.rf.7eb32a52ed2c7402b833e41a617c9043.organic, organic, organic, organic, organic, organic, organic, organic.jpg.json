@@ -1,0 +1,119 @@
+{
+  "id": 1852862473,
+  "filename": "biological896_jpg.rf.7eb32a52ed2c7402b833e41a617c9043",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:16:37.000Z",
+  "lastModified": "2025-05-01T08:16:37.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/biological896_jpg.rf.7eb32a52ed2c7402b833e41a617c9043.jpg.5q23b2nq.ingestion-6b5f5f54b8-bbcft.json",
+  "label": "organic, organic, organic, organic, organic, organic, organic, organic",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:16:37.209Z",
+  "boundingBoxes": [
+    {
+      "label": "organic",
+      "x": 328,
+      "y": 235,
+      "width": 184.5,
+      "height": 133.5
+    },
+    {
+      "label": "organic",
+      "x": 181,
+      "y": 427,
+      "width": 124,
+      "height": 89.5
+    },
+    {
+      "label": "organic",
+      "x": 178,
+      "y": 240,
+      "width": 140.5,
+      "height": 99.5
+    },
+    {
+      "label": "organic",
+      "x": 379,
+      "y": 405,
+      "width": 157.5,
+      "height": 70.5
+    },
+    {
+      "label": "organic",
+      "x": 31,
+      "y": 148,
+      "width": 556,
+      "height": 489.5
+    },
+    {
+      "label": "organic",
+      "x": 245,
+      "y": 504,
+      "width": 97,
+      "height": 89.5
+    },
+    {
+      "label": "organic",
+      "x": 245,
+      "y": 327,
+      "width": 157.5,
+      "height": 99.5
+    },
+    {
+      "label": "organic",
+      "x": 174,
+      "y": 226,
+      "width": 409,
+      "height": 252
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "31f946d902ce73612a18c0472e566f07d12eebcc7944ac98f53d3511062ec792",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": 1852862600,
+  "filename": "metal237_jpg.rf.ad2f2074ddfb4f346b75bef4a5eb2d95",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:16:56.000Z",
+  "lastModified": "2025-05-01T08:16:56.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/metal237_jpg.rf.ad2f2074ddfb4f346b75bef4a5eb2d95.jpg.5q23bm3j.ingestion-6b5f5f54b8-cvkcx.json",
+  "label": "metal",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:16:57.061Z",
+  "boundingBoxes": [
+    {
+      "label": "metal",
+      "x": 166,
+      "y": 170,
+      "width": 319,
+      "height": 291.5
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "7d283b809c3ac7e7001a33d08ce89057c796e40f3ddc5192f50a9f9e4550d7ec",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

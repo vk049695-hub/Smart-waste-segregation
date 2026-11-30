@@ -1,0 +1,98 @@
+{
+  "id": 1852859368,
+  "filename": "metal754_jpg.rf.23360eef97921043c59d6e47887ede74",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:09:29.000Z",
+  "lastModified": "2025-05-01T08:09:29.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/metal754_jpg.rf.23360eef97921043c59d6e47887ede74.jpg.5q22u1aa.ingestion-6b5f5f54b8-lq86l.json",
+  "label": "metal, metal, metal, metal, metal",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:09:29.749Z",
+  "boundingBoxes": [
+    {
+      "label": "metal",
+      "x": 9,
+      "y": 3,
+      "width": 622.5,
+      "height": 609.5
+    },
+    {
+      "label": "metal",
+      "x": 9,
+      "y": 352,
+      "width": 529.5,
+      "height": 260
+    },
+    {
+      "label": "metal",
+      "x": 137,
+      "y": 53,
+      "width": 273.5,
+      "height": 324
+    },
+    {
+      "label": "metal",
+      "x": 352,
+      "y": 3,
+      "width": 279.5,
+      "height": 338
+    },
+    {
+      "label": "metal",
+      "x": 320,
+      "y": 313,
+      "width": 299.5,
+      "height": 134
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "8a0251a463f99a15afecdcd82732dc8dab7a054b092db66376a66fd4c1639b68",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

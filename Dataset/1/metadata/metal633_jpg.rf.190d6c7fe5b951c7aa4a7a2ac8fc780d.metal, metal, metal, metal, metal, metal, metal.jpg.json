@@ -1,0 +1,112 @@
+{
+  "id": 1852859350,
+  "filename": "metal633_jpg.rf.190d6c7fe5b951c7aa4a7a2ac8fc780d",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:09:24.000Z",
+  "lastModified": "2025-05-01T08:09:24.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/metal633_jpg.rf.190d6c7fe5b951c7aa4a7a2ac8fc780d.jpg.5q22tsmo.ingestion-6b5f5f54b8-cvkcx.json",
+  "label": "metal, metal, metal, metal, metal, metal, metal",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:09:25.029Z",
+  "boundingBoxes": [
+    {
+      "label": "metal",
+      "x": 25,
+      "y": 120,
+      "width": 140.5,
+      "height": 378
+    },
+    {
+      "label": "metal",
+      "x": 143,
+      "y": 222,
+      "width": 165,
+      "height": 414.5
+    },
+    {
+      "label": "metal",
+      "x": 388,
+      "y": 18,
+      "width": 127,
+      "height": 352.5
+    },
+    {
+      "label": "metal",
+      "x": 283,
+      "y": 109,
+      "width": 140.5,
+      "height": 385.5
+    },
+    {
+      "label": "metal",
+      "x": 435,
+      "y": 196,
+      "width": 140.5,
+      "height": 312.5
+    },
+    {
+      "label": "metal",
+      "x": 25,
+      "y": 19,
+      "width": 551,
+      "height": 618
+    },
+    {
+      "label": "metal",
+      "x": 241,
+      "y": 22,
+      "width": 125,
+      "height": 251
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "c6cde145d1141c6b21c2e492167c5e96e931ebebc53d57236abf4ed4e3268704",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

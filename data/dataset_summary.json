@@ -1,0 +1,991 @@
+{
+  "generated_at": "2026-11-29T14:40:57.190255+00:00",
+  "class_order": [
+    "metal",
+    "organic",
+    "paper",
+    "plastic"
+  ],
+  "display_names": {
+    "metal": "Metal",
+    "organic": "Organic",
+    "paper": "Paper",
+    "plastic": "Plastic"
+  },
+  "label_mapping": {
+    "edge_impulse": {
+      "metal": "metal",
+      "organic": "organic",
+      "paper": "paper",
+      "plastic": "plastic"
+    },
+    "realwaste": {
+      "Metal": "metal",
+      "Paper": "paper",
+      "Plastic": "plastic",
+      "Food Organics": "organic"
+    }
+  },
+  "sources": {
+    "edge_impulse": {
+      "path": "Dataset/1",
+      "description": "Edge Impulse public project 683243, testing split",
+      "images": 560
+    },
+    "realwaste": {
+      "path": "Dataset/realwaste-main/RealWaste",
+      "description": "RealWaste (Whyte's Gully facility), four matching categories",
+      "images": 2622
+    }
+  },
+  "totals": {
+    "images": 3182,
+    "train": 2296,
+    "val": 444,
+    "test": 442,
+    "excluded": 0
+  },
+  "per_class": {
+    "metal": {
+      "display_name": "Metal",
+      "total": 1049,
+      "train": 768,
+      "val": 141,
+      "test": 140,
+      "sources": {
+        "edge_impulse": 259,
+        "realwaste": 790
+      }
+    },
+    "organic": {
+      "display_name": "Organic",
+      "total": 580,
+      "train": 411,
+      "val": 85,
+      "test": 84,
+      "sources": {
+        "edge_impulse": 169,
+        "realwaste": 411
+      }
+    },
+    "paper": {
+      "display_name": "Paper",
+      "total": 531,
+      "train": 379,
+      "val": 76,
+      "test": 76,
+      "sources": {
+        "edge_impulse": 31,
+        "realwaste": 500
+      }
+    },
+    "plastic": {
+      "display_name": "Plastic",
+      "total": 1022,
+      "train": 738,
+      "val": 142,
+      "test": 142,
+      "sources": {
+        "edge_impulse": 101,
+        "realwaste": 921
+      }
+    }
+  },
+  "scan": {
+    "edge_impulse": {
+      "scanned": 560,
+      "excluded": 0,
+      "label_normalized_multibox": 169
+    },
+    "realwaste": {
+      "scanned": 2622,
+      "excluded": 0
+    },
+    "stray_files": []
+  },
+  "duplicates": {
+    "exact_duplicate_groups": 0,
+    "exact_duplicate_images": 0,
+    "near_duplicate_pairs": 469,
+    "near_duplicate_groups": 56,
+    "images_in_duplicate_groups": 317,
+    "example_pairs": [
+      {
+        "left": "Dataset/1/images/biological542_jpg.rf.9a96fd1adb79fedc07defe7490d39bed.organic.jpg",
+        "right": "Dataset/1/images/metal664_jpg.rf.d0204c5cdb25f9f06d6d0910819f68e7.metal.jpg",
+        "hamming_distance": 4
+      },
+      {
+        "left": "Dataset/1/images/biological717_jpg.rf.5a656c900da450e90d33a9d892b2f76b.organic.jpg",
+        "right": "Dataset/realwaste-main/RealWaste/Metal/Metal_383.jpg",
+        "hamming_distance": 3
+      },
+      {
+        "left": "Dataset/1/images/biological717_jpg.rf.5a656c900da450e90d33a9d892b2f76b.organic.jpg",
+        "right": "Dataset/realwaste-main/RealWaste/Metal/Metal_444.jpg",
+        "hamming_distance": 3
+      },
+      {
+        "left": "Dataset/1/images/biological717_jpg.rf.5a656c900da450e90d33a9d892b2f76b.organic.jpg",
+        "right": "Dataset/realwaste-main/RealWaste/Metal/Metal_638.jpg",
+        "hamming_distance": 4
+      },
+      {
+        "left": "Dataset/1/images/biological74_jpg.rf.04fd382fe21d6662739d4a1efbcba8de.organic.jpg",
+        "right": "Dataset/1/images/metal718_jpg.rf.fb68ad5d6ad70ef189d264894a9ca98e.metal.jpg",
+        "hamming_distance": 3
+      },
+      {
+        "left": "Dataset/1/images/biological74_jpg.rf.04fd382fe21d6662739d4a1efbcba8de.organic.jpg",
+        "right": "Dataset/realwaste-main/RealWaste/Metal/Metal_215.jpg",
+        "hamming_distance": 4
+      },
+      {
+        "left": "Dataset/1/images/biological74_jpg.rf.04fd382fe21d6662739d4a1efbcba8de.organic.jpg",
+        "right": "Dataset/realwaste-main/RealWaste/Metal/Metal_254.jpg",
+        "hamming_distance": 3
+      },
+      {
+        "left": "Dataset/1/images/biological74_jpg.rf.04fd382fe21d6662739d4a1efbcba8de.organic.jpg",
+        "right": "Dataset/realwaste-main/RealWaste/Metal/Metal_260.jpg",
+        "hamming_distance": 4
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301161506_jpg.rf.6ef4009fb4a47519e094434236bee6dc.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301164646_jpg.rf.6d03545e6e67a137606335ce055b0db8.plastic.jpg",
+        "hamming_distance": 3
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301163051_jpg.rf.013907699a9d128a4c13b3475862b632.plastic.jpg",
+        "hamming_distance": 4
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301163450_jpg.rf.0c7adec19a67f3b0244e9edb5d933a7a.metal.jpg",
+        "hamming_distance": 3
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301164036_jpg.rf.61b204671c87cb1837ec32b9dbc585fa.plastic.jpg",
+        "hamming_distance": 0
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301164634_jpg.rf.22ef1ed5e03f511146aa4c74d4d1e70d.plastic.jpg",
+        "hamming_distance": 4
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301165039_jpg.rf.9d4b1b0b6bbcc86c8a836582a8befaa6.plastic.jpg",
+        "hamming_distance": 2
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301170927_jpg.rf.e67382368f738fcc4aeab9be897486cd.plastic.jpg",
+        "hamming_distance": 1
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301171155_jpg.rf.76dde5a3ce1e91624d8329e721578e90.plastic.jpg",
+        "hamming_distance": 4
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301171523_jpg.rf.1e7b25720d9206ae6aff88f957099267.metal.jpg",
+        "hamming_distance": 2
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162152_jpg.rf.ba78afbf9b88417b9d6c0628952f3c7a.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301170618_jpg.rf.692cd89ddca0255e7164e257397a20e0.plastic.jpg",
+        "hamming_distance": 4
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162244_jpg.rf.df52df87f3b8190103d44d29eed86c6a.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301163506_jpg.rf.34d8ecd528bb45b434b171bfeb85af7e.metal.jpg",
+        "hamming_distance": 3
+      },
+      {
+        "left": "Dataset/1/images/IMG20240301162244_jpg.rf.df52df87f3b8190103d44d29eed86c6a.plastic.jpg",
+        "right": "Dataset/1/images/IMG20240301163701_jpg.rf.98f4cb1ca7748ff864b8d838c7d8dc40.metal.jpg",
+        "hamming_distance": 4
+      }
+    ],
+    "largest_groups": [
+      {
+        "size": 71,
+        "labels": [
+          "metal",
+          "organic",
+          "paper",
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse",
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/1/images/biological542_jpg.rf.9a96fd1adb79fedc07defe7490d39bed.organic.jpg",
+          "Dataset/1/images/biological717_jpg.rf.5a656c900da450e90d33a9d892b2f76b.organic.jpg",
+          "Dataset/1/images/metal664_jpg.rf.d0204c5cdb25f9f06d6d0910819f68e7.metal.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_116.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_149.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_150.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_164.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_165.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_174.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_183.jpg"
+        ]
+      },
+      {
+        "size": 48,
+        "labels": [
+          "metal",
+          "paper",
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240301161506_jpg.rf.6ef4009fb4a47519e094434236bee6dc.plastic.jpg",
+          "Dataset/1/images/IMG20240301162010_jpg.rf.06cd7402a4edadc278c6a2acc0fdd7d4.plastic.jpg",
+          "Dataset/1/images/IMG20240301162152_jpg.rf.ba78afbf9b88417b9d6c0628952f3c7a.plastic.jpg",
+          "Dataset/1/images/IMG20240301162244_jpg.rf.df52df87f3b8190103d44d29eed86c6a.plastic.jpg",
+          "Dataset/1/images/IMG20240301162310_jpg.rf.57f832c294c52f522b63c3394a0d7998.plastic.jpg",
+          "Dataset/1/images/IMG20240301162454_jpg.rf.579d302b7a7f49b11e566e4d35a2afc5.plastic.jpg",
+          "Dataset/1/images/IMG20240301162825_jpg.rf.2df59cd6820ee2ac198b282780512273.plastic.jpg",
+          "Dataset/1/images/IMG20240301162839_jpg.rf.8dbf10fc3e78f36e3e1a40100afaf2a6.plastic.jpg",
+          "Dataset/1/images/IMG20240301162853_jpg.rf.176ca9cdc8deecf3929b56c247f7dcc2.plastic.jpg",
+          "Dataset/1/images/IMG20240301163051_jpg.rf.013907699a9d128a4c13b3475862b632.plastic.jpg"
+        ]
+      },
+      {
+        "size": 33,
+        "labels": [
+          "metal",
+          "organic",
+          "paper",
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse",
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/1/images/biological74_jpg.rf.04fd382fe21d6662739d4a1efbcba8de.organic.jpg",
+          "Dataset/1/images/metal31_JPG_5pvosslu_ingestion-54c4c64498-bpmm6_jpg.rf.17bb535e3559eb3dc76bfee60a8880b0.metal.jpg",
+          "Dataset/1/images/metal718_jpg.rf.fb68ad5d6ad70ef189d264894a9ca98e.metal.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_206.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_207.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_214.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_215.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_216.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_217.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_218.jpg"
+        ]
+      },
+      {
+        "size": 21,
+        "labels": [
+          "metal",
+          "organic",
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240302102549_jpg.rf.a6070f2be037ca0be20b6fc522ec78cc.plastic.jpg",
+          "Dataset/1/images/IMG20240302102606_jpg.rf.c7dad030145d600c8d4060548a9e60c1.plastic.jpg",
+          "Dataset/1/images/IMG20240302102631_jpg.rf.e994af4290fae27a72cd75b38b3917e9.plastic.jpg",
+          "Dataset/1/images/IMG20240302102639_jpg.rf.9f3af491e400eb5d77dff3f91899f7a5.plastic.jpg",
+          "Dataset/1/images/IMG20240302102647_jpg.rf.fda6f5ea63a4dc2263c63559cbf81ffc.plastic.jpg",
+          "Dataset/1/images/IMG20240302102703_jpg.rf.66eee21c23f8db042c9a0f8b84f481d1.plastic.jpg",
+          "Dataset/1/images/IMG20240302102712_jpg.rf.d2dfcc29d0fcbfc80f74d549bdd71f72.plastic.jpg",
+          "Dataset/1/images/IMG20240302102715_jpg.rf.a9be425b546610629ac84db6d0302fd4.plastic.jpg",
+          "Dataset/1/images/IMG20240302102729_jpg.rf.fbc300de37e6f67335a1a98a772c1067.plastic.jpg",
+          "Dataset/1/images/IMG20240302102747_jpg.rf.e696320a6c2a61689c10ee6029197c1b.plastic.jpg"
+        ]
+      },
+      {
+        "size": 12,
+        "labels": [
+          "metal",
+          "paper",
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse",
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/1/images/metal217_jpg.rf.4a10cb1e844d92e9d920f48ef8d15048.metal.jpg",
+          "Dataset/1/images/paper55_jpg.rf.a3362f40c90bc9a2d5815333720ef26e.paper.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_251.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_283.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_29.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_33.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_34.jpg",
+          "Dataset/realwaste-main/RealWaste/Paper/Paper_210.jpg",
+          "Dataset/realwaste-main/RealWaste/Paper/Paper_354.jpg",
+          "Dataset/realwaste-main/RealWaste/Paper/Paper_355.jpg"
+        ]
+      },
+      {
+        "size": 10,
+        "labels": [
+          "metal",
+          "organic",
+          "plastic"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_162.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_7.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_71.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_73.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_74.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_75.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_76.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_77.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_409.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_552.jpg"
+        ]
+      },
+      {
+        "size": 8,
+        "labels": [
+          "metal",
+          "organic",
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse",
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/1/images/metal237_jpg.rf.ad2f2074ddfb4f346b75bef4a5eb2d95.metal.jpg",
+          "Dataset/1/images/metal265_jpg.rf.310c260984265012f8b24ba7f6154107.metal.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_396.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_200.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_230.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_30.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_328.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_834.jpg"
+        ]
+      },
+      {
+        "size": 5,
+        "labels": [
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240301162450_jpg.rf.cfdd1ee371508cba523e65a754fe3b05.plastic.jpg",
+          "Dataset/1/images/IMG20240301162638_jpg.rf.a5dcbb699a4a758dc5bfec60d4a28e9d.plastic.jpg",
+          "Dataset/1/images/IMG20240301162817_jpg.rf.12b2e53d11696d2632032222c6fe7031.plastic.jpg",
+          "Dataset/1/images/IMG20240301162907_jpg.rf.6f07c6c65cdb68fb0f77d6fc4a170f00.plastic.jpg",
+          "Dataset/1/images/IMG20240301163114_jpg.rf.b3e774adc52d5ce30aefef5df364a51e.plastic.jpg"
+        ]
+      },
+      {
+        "size": 4,
+        "labels": [
+          "metal",
+          "plastic"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_17.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_245.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_278.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_329.jpg"
+        ]
+      },
+      {
+        "size": 4,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_734.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_770.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_771.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_784.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "metal",
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse",
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/1/images/metal491_jpg.rf.0a6478ba363a43b6306951c5a203eee6.metal.jpg",
+          "Dataset/1/images/metal663_jpg.rf.e800f8c375872f7485f5928d4bec5667.metal.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_240.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/metal514_jpg.rf.b5167d7860f9d9f08efe7632a6c43fea.metal, metal.jpg",
+          "Dataset/1/images/metal581_jpg.rf.3ef5d2f61de6e8c990b4a4f0e3dc592f.metal, metal.jpg",
+          "Dataset/1/images/metal729_jpg.rf.a79ae97c33ea238fd0e07c7c5da70f12.metal, metal, metal.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "organic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/organic37_JPG_5pvp0agu_ingestion-54c4c64498-bpmm6_jpg.rf.3469d856895ddc2c7af08fefe0ef60e4.organic.jpg",
+          "Dataset/1/images/organic38_JPG_5pvp0ah1_ingestion-54c4c64498-nkn7w_jpg.rf.5651dc7dd58174b0972a21f04b6ac87a.organic.jpg",
+          "Dataset/1/images/organic41_JPG_5pvp0b58_ingestion-54c4c64498-k9fpq_jpg.rf.a1a5fe2cf0539c6262447a52fd15cc92.organic.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "organic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/organic74_JPG_5pvp0f7t_ingestion-54c4c64498-nkn7w_jpg.rf.6b20641885bc1f9e275ce03b1a5db70b.organic.jpg",
+          "Dataset/1/images/organic75_JPG_5pvp0f9n_ingestion-54c4c64498-k9fpq_jpg.rf.163529b97e912bc609d769713082a232.organic.jpg",
+          "Dataset/1/images/organic76_JPG_5pvp0fj0_ingestion-54c4c64498-bpmm6_jpg.rf.1a7882664f1f593ad98f16d89bc9f775.organic.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_113.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_127.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_766.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "metal",
+          "plastic"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_220.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_278.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_330.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_347.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_366.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_367.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "plastic"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_331.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_34.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_355.jpg"
+        ]
+      },
+      {
+        "size": 3,
+        "labels": [
+          "plastic"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_382.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_823.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_845.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240301163254_jpg.rf.e4e31e8dfbfc69e313f3c42ed096033b.metal.jpg",
+          "Dataset/1/images/IMG20240301171512_jpg.rf.108a3a2530f926aaa862b7e505431c21.metal.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240301165425_jpg.rf.5a6d4b67722d6465635ddead1d2b16e8.plastic.jpg",
+          "Dataset/1/images/IMG20240301171841_jpg.rf.598787975387f599004070999a3bd197.plastic.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "paper"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240301165607_jpg.rf.44aaa800f7ae0096480418c41a6b573e.paper.jpg",
+          "Dataset/1/images/IMG20240301165711_jpg.rf.9241e005ae8ad987da6255dfa3103035.paper.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "paper"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240302103403_jpg.rf.55cca15a89631781261e2031e5030622.paper.jpg",
+          "Dataset/1/images/IMG20240302103410_jpg.rf.a55b3eb008746741b19e158944558f12.paper.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "paper"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240302103439_jpg.rf.eee90547bef52a8fd2ddc6cda9139c91.paper.jpg",
+          "Dataset/1/images/IMG20240302103444_jpg.rf.09656533c0273a80dbf58a055a191887.paper.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240302103718_jpg.rf.80b643fad53249aa8c9b037b4a8672e9.plastic.jpg",
+          "Dataset/1/images/IMG20240302103739_jpg.rf.5ebab360bf995a5c508fc7c78557d30b.plastic.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240307160040_jpg.rf.2152d87e1c02a6d1de4b05e55d63c414.metal.jpg",
+          "Dataset/1/images/IMG20240307160053_jpg.rf.6e8cdda1ea967a24bbe64f7baf7d4de5.metal.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240307160722_jpg.rf.78ecb84d0644f834f3bcbc3a75de278c.metal.jpg",
+          "Dataset/1/images/IMG20240307160815_jpg.rf.b38df5746dcb1fedb9494cfae2e7ec72.metal.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "organic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/IMG20240307161141_jpg.rf.c764d26dce0c7f30ceba85e74d4d6fa4.organic.jpg",
+          "Dataset/1/images/IMG20240307161153_jpg.rf.0e1bb1d77005bd9ba257cc660401ee57.organic.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/metal230_jpg.rf.122661969d73d943e8528d6fb413278b.metal.jpg",
+          "Dataset/1/images/metal59_jpg.rf.81e88f44fa5107b21f6420f3c24e1bd8.metal.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal",
+          "plastic"
+        ],
+        "sources": [
+          "edge_impulse",
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/1/images/metal250_jpg.rf.4cd7461c4e49ea086e7cd174346c2f0f.metal, metal.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_319.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/metal299_jpg.rf.fe1c7b9f6333f05f5e57ffb204ad1522.metal.jpg",
+          "Dataset/1/images/metal306_jpg.rf.cea11fe741214d103c4076caef0f9107.metal.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/metal376_jpg.rf.f635ea1e52b2571718776b1224eab0d2.metal.jpg",
+          "Dataset/1/images/metal439_jpg.rf.bdfc609dd33d80cb5dd7b0e4c44a8026.metal.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/metal384_jpg.rf.094f1b71e76ea66765040949cee9d3be.metal.jpg",
+          "Dataset/1/images/metal404_jpg.rf.09ec375ea21c9e063837736f9b7efa84.metal.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal",
+          "paper"
+        ],
+        "sources": [
+          "edge_impulse",
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/1/images/metal737_jpg.rf.5fb6ef416a9b3b938edb237cdb51034c.metal.jpg",
+          "Dataset/realwaste-main/RealWaste/Paper/Paper_109.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "organic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/organic28_JPG_5pvp086n_ingestion-54c4c64498-k9fpq_jpg.rf.fc83b9a8351142c63ec9c49d19c50fb2.organic.jpg",
+          "Dataset/1/images/organic30_JPG_5pvp08b4_ingestion-54c4c64498-k9fpq_jpg.rf.be82a6e5e016efe20c540f594575123d.organic.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "organic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/organic48_JPG_5pvp0bap_ingestion-54c4c64498-bpmm6_jpg.rf.0e3f20135d2f4cdeb85300d031f28b8e.organic.jpg",
+          "Dataset/1/images/organic50_JPG_5pvp0bfg_ingestion-54c4c64498-bpmm6_jpg.rf.106e56d95e6c6625c4806f68187faf51.organic.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "organic"
+        ],
+        "sources": [
+          "edge_impulse"
+        ],
+        "members": [
+          "Dataset/1/images/organic77_JPG_5pvp0fks_ingestion-54c4c64498-nkn7w_jpg.rf.fb5c5853e06a50b1e98f6fcdb354e51f.organic.jpg",
+          "Dataset/1/images/organic80_JPG_5pvp0hql_ingestion-54c4c64498-k9fpq_jpg.rf.1758bfcda18508c03053a557f6ab0ee5.organic.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "organic"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_81.jpg",
+          "Dataset/realwaste-main/RealWaste/Food Organics/Food Organics_82.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_118.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_155.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_125.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_553.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_202.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_37.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal",
+          "plastic"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_26.jpg",
+          "Dataset/realwaste-main/RealWaste/Plastic/Plastic_337.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal",
+          "paper"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_277.jpg",
+          "Dataset/realwaste-main/RealWaste/Paper/Paper_133.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_399.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_493.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal",
+          "paper"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_408.jpg",
+          "Dataset/realwaste-main/RealWaste/Paper/Paper_304.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_433.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_450.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_478.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_510.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_601.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_783.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_676.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_737.jpg"
+        ]
+      },
+      {
+        "size": 2,
+        "labels": [
+          "metal"
+        ],
+        "sources": [
+          "realwaste"
+        ],
+        "members": [
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_681.jpg",
+          "Dataset/realwaste-main/RealWaste/Metal/Metal_682.jpg"
+        ]
+      }
+    ]
+  },
+  "split_leakage": {
+    "groups_spanning_splits": 0,
+    "examples": {}
+  },
+  "image_sizes": {
+    "524x524": 2622,
+    "640x640": 560
+  },
+  "quality": {
+    "issue_counts": {},
+    "images_with_issues": 3182,
+    "low_resolution_images": 0,
+    "label_or_annotation_mismatches": [],
+    "label_mismatch_count": 0,
+    "label_normalized_multibox": 169
+  },
+  "excluded": [],
+  "notes": [
+    "Dataset/1 provides only the Edge Impulse 'testing' split; its images are used for training after our own leakage-safe split.",
+    "RealWaste images are 524x524 JPEG; Edge Impulse images are 640x640 JPEG.",
+    "No source dataset file was modified or deleted.",
+    "Duplicate groups are kept inside a single split to prevent leakage."
+  ]
+}

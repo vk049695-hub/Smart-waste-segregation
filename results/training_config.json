@@ -1,0 +1,52 @@
+{
+  "trained_at": "2026-11-29T14:50:35.491831+00:00",
+  "tensorflow": "2.18.1",
+  "keras": "3.15.1",
+  "architecture": "MobileNetV2 alpha=0.5 + GAP + dropout + dense(4, softmax)",
+  "input_size": 160,
+  "classes": [
+    "metal",
+    "organic",
+    "paper",
+    "plastic"
+  ],
+  "seed": 42,
+  "hyperparameters": {
+    "stage1_epochs_requested": 10,
+    "stage1_epochs_run": 10,
+    "stage2_epochs_requested": 15,
+    "stage2_epochs_run": 15,
+    "batch_size": 32,
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "finetune_learning_rate": 2e-05,
+    "class_weight": {
+      "metal": 0.7474,
+      "organic": 1.3966,
+      "paper": 1.5145,
+      "plastic": 0.7778
+    }
+  },
+  "data": {
+    "train": 2296,
+    "val": 444,
+    "test": 442
+  },
+  "best_model": {
+    "path": "models/best_model.keras",
+    "sha256": "9de2cee8b8eac219e9f7c7c1d6f541209eb74c14fa87ba484c76e3730d794e45",
+    "size_bytes": 8868320
+  },
+  "metrics_on_training_set": {
+    "loss": 0.12594126164913177,
+    "accuracy": 0.9533972144126892,
+    "top2_accuracy": 0.996515691280365
+  },
+  "metrics_on_validation_set": {
+    "loss": 0.24136584997177124,
+    "accuracy": 0.9144144058227539,
+    "top2_accuracy": 0.9864864945411682
+  },
+  "stage1_best_val_accuracy": 0.8851351141929626,
+  "note": "Test-set metrics are produced only by training/evaluate.py on unseen images."
+}

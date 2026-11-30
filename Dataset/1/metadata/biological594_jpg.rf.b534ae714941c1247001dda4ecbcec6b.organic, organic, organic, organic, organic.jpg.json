@@ -1,0 +1,98 @@
+{
+  "id": 1852858471,
+  "filename": "biological594_jpg.rf.b534ae714941c1247001dda4ecbcec6b",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:07:49.000Z",
+  "lastModified": "2025-05-01T08:07:49.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/biological594_jpg.rf.b534ae714941c1247001dda4ecbcec6b.jpg.5q22qvt1.ingestion-6b5f5f54b8-bbcft.json",
+  "label": "organic, organic, organic, organic, organic",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:07:50.006Z",
+  "boundingBoxes": [
+    {
+      "label": "organic",
+      "x": 301,
+      "y": 92,
+      "width": 133.5,
+      "height": 248.5
+    },
+    {
+      "label": "organic",
+      "x": 270,
+      "y": 3,
+      "width": 327,
+      "height": 568.5
+    },
+    {
+      "label": "organic",
+      "x": 380,
+      "y": 211,
+      "width": 64.5,
+      "height": 88.5
+    },
+    {
+      "label": "organic",
+      "x": 411,
+      "y": 4,
+      "width": 188.5,
+      "height": 194
+    },
+    {
+      "label": "organic",
+      "x": 456,
+      "y": 126,
+      "width": 50,
+      "height": 109
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "f0093513223b92204ac0319b306da45bdf6585357b121870a7b10d7bcccb0bc5",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

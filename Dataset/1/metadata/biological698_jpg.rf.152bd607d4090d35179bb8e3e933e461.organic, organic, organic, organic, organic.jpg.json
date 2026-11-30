@@ -1,0 +1,98 @@
+{
+  "id": 1852862334,
+  "filename": "biological698_jpg.rf.152bd607d4090d35179bb8e3e933e461",
+  "signatureValidate": true,
+  "signatureMethod": "none",
+  "created": "2025-05-01T08:16:25.000Z",
+  "lastModified": "2025-05-01T08:16:25.000Z",
+  "category": "testing",
+  "coldstorageFilename": "683243/testing/biological698_jpg.rf.152bd607d4090d35179bb8e3e933e461.jpg.5q23amtv.ingestion-6b5f5f54b8-lq86l.json",
+  "label": "organic, organic, organic, organic, organic",
+  "intervalMs": 0,
+  "frequency": null,
+  "originalIntervalMs": 0,
+  "originalFrequency": null,
+  "deviceType": "EDGE_IMPULSE_INGESTION",
+  "sensors": [
+    {
+      "index": 0,
+      "name": "image",
+      "units": "rgba"
+    }
+  ],
+  "valuesCount": 1,
+  "totalLengthMs": 0,
+  "added": "2025-05-01T08:16:25.092Z",
+  "boundingBoxes": [
+    {
+      "label": "organic",
+      "x": 14,
+      "y": 63,
+      "width": 598.5,
+      "height": 465
+    },
+    {
+      "label": "organic",
+      "x": 14,
+      "y": 199,
+      "width": 167,
+      "height": 259
+    },
+    {
+      "label": "organic",
+      "x": 323,
+      "y": 165,
+      "width": 218,
+      "height": 154
+    },
+    {
+      "label": "organic",
+      "x": 218,
+      "y": 287,
+      "width": 394,
+      "height": 203
+    },
+    {
+      "label": "organic",
+      "x": 200,
+      "y": 59,
+      "width": 201.5,
+      "height": 262.5
+    }
+  ],
+  "boundingBoxesType": "constrained_object_detection",
+  "chartType": "image",
+  "isDisabled": false,
+  "isProcessing": false,
+  "processingError": false,
+  "isCropped": false,
+  "projectId": 683243,
+  "projectLabelingMethod": "object_detection",
+  "sha256Hash": "4d07efbc99ed5159c326ef439812ed5b1d78d8bbb38819c15038299c3be501b6",
+  "imageDimensions": {
+    "width": 640,
+    "height": 640
+  },
+  "datastreams": [
+    {
+      "index": 0,
+      "chartType": "image",
+      "intervalMs": 0,
+      "frequencyHz": null,
+      "sensors": [
+        {
+          "index": 0,
+          "name": "image",
+          "units": "rgba"
+        }
+      ],
+      "valuesCount": 1,
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      },
+      "totalLengthMs": 0
+    }
+  ],
+  "lastUpdatedBy": null
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Generated during training/export (regenerate with the documented commands)
+models/saved_model/
+models/_stage1_best.keras
+data/feedback/feedback.jsonl

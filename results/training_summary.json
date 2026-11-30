@@ -1,0 +1,7 @@
+{
+  "best_val_accuracy": 0.9144144058227539,
+  "stage1_epochs": 10,
+  "stage2_epochs": 15,
+  "train_accuracy": 0.9533972144126892,
+  "val_accuracy": 0.9144144058227539
+}
