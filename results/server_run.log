@@ -20,3 +20,4 @@ INFO:     127.0.0.1:64957 - "GET /api/feedback/stats HTTP/1.1" 200 OK
 INFO:     127.0.0.1:64958 - "GET /model/model.json HTTP/1.1" 200 OK
 INFO:     127.0.0.1:64959 - "GET /vendor/tf.min.js HTTP/1.1" 200 OK
 INFO:     127.0.0.1:64960 - "GET /results/confusion_matrix.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56130 - "GET /api/health HTTP/1.1" 200 OK
