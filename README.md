@@ -157,7 +157,8 @@ See `models/esp32_model/README.md` and `results/tflite_evaluation.json` for the 
 Smart waste segregation/
 ├── app.py                          # Vercel ASGI entrypoint
 ├── requirements.txt                # Vercel runtime-only dependencies
-├── vercel.json                     # Vercel bundle exclusions
+├── vercel.json                     # Vercel project schema
+├── .vercelignore                   # Vercel deployment exclusions
 ├── .python-version                 # Vercel Python 3.12
 ├── Dataset/                         # Original datasets, left untouched
 ├── data/
@@ -290,7 +291,7 @@ curl -X POST http://127.0.0.1:8000/api/predict ^
 
 ## Deploy to Vercel
 
-The repository root contains `app.py`, which exposes the existing FastAPI application to Vercel. The root `requirements.txt` installs only runtime dependencies; `backend/requirements.txt` remains the full local training environment. `.python-version` selects Python 3.12, and `vercel.json` excludes the original dataset, virtual environment, training scripts, manifests and large Keras checkpoints from the function bundle.
+The repository root contains `app.py`, which exposes the existing FastAPI application to Vercel. The root `requirements.txt` installs only runtime dependencies; `backend/requirements.txt` remains the full local training environment. `.python-version` selects Python 3.12, and `.vercelignore` excludes the original dataset, virtual environment, training scripts, manifests and large Keras checkpoints from deployment.
 
 In the Vercel project settings:
 
